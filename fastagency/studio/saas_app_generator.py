@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Optional, Union
 
 import httpx
-import requests
+from security import safe_requests
 
 logging.basicConfig(level=logging.INFO)
 
@@ -87,7 +87,7 @@ class SaasAppGenerator:
     def _download_template_repo(self, temp_dir_path: Path) -> None:
         owner, repo = self.template_repo_url.rstrip("/").rsplit("/", 2)[-2:]
         zip_url = f"https://github.com/{owner}/{repo}/archive/refs/heads/{SaasAppGenerator.DEPLOYMENT_BRANCH}.zip"
-        response = requests.get(zip_url, timeout=10)
+        response = safe_requests.get(zip_url, timeout=10)
         if response.status_code == 200:
             zip_path = temp_dir_path / f"{repo}.zip"
             with Path(zip_path).open("wb") as file:
