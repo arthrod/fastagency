@@ -1,6 +1,5 @@
 import argparse
 import logging
-import random
 import shutil
 import subprocess  # nosec B404
 import tempfile
@@ -10,6 +9,7 @@ from typing import Any, Optional, Union
 
 import httpx
 import requests
+import secrets
 
 logging.basicConfig(level=logging.INFO)
 
@@ -195,7 +195,7 @@ class SaasAppGenerator:
                 except Exception as e:
                     if attempt < max_retries - 1:
                         # add random 5 digit number to the repo name
-                        repo_name = f"{repo_name}-{random.randint(10000, 99999)}"  # nosec B311
+                        repo_name = f"{repo_name}-{secrets.SystemRandom().randint(10000, 99999)}"  # nosec B311
                         logging.info(
                             f"Repository name already exists. Retrying with a new name: {repo_name}"
                         )

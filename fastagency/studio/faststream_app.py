@@ -1,12 +1,12 @@
 import json
-import random
 from os import environ
 from typing import Any, Optional
 
 from faststream import FastStream, Logger
 from faststream.nats import JStream, NatsBroker, NatsMessage
+import secrets
 
-process_id = random.randint(1, 1000)  # nosec B311
+process_id = secrets.SystemRandom().randint(1, 1000)  # nosec B311
 
 nats_url: Optional[str] = environ.get("NATS_URL", None)  # type: ignore[assignment]
 if nats_url is None:
