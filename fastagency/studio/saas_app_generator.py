@@ -10,6 +10,7 @@ from typing import Any, Optional, Union
 
 import httpx
 import requests
+from security import safe_command
 
 logging.basicConfig(level=logging.INFO)
 
@@ -112,8 +113,7 @@ class SaasAppGenerator:
     ) -> None:
         try:
             logging.info(f"Running command: {command}")
-            result = subprocess.run(
-                command,
+            result = safe_command.run(subprocess.run, command,
                 check=True,
                 capture_output=True,
                 # nosemgrep: python.lang.security.audit.subprocess-shell-true.subprocess-shell-true
