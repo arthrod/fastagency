@@ -16,6 +16,7 @@ from fastapi_code_generator.__main__ import generate_code
 
 from .fastapi_code_generator_helpers import patch_get_parameter_type
 from .security import BaseSecurity, BaseSecurityParameters
+from security import safe_requests
 
 if TYPE_CHECKING:
     from autogen.agentchat import ConversableAgent
@@ -258,7 +259,7 @@ class OpenAPI:
             raise ValueError("Either openapi_json or openapi_url should be provided")
 
         if openapi_json is None and openapi_url is not None:
-            with requests.get(openapi_url, timeout=10) as response:
+            with safe_requests.get(openapi_url, timeout=10) as response:
                 response.raise_for_status()
                 openapi_json = response.text
 
